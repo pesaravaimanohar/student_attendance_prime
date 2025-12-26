@@ -5,8 +5,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Student entity
+ * Enforces unique roll number per class
+ */
 @Entity
-@Table(name = "students")
+@Table(name = "students", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"rollNumber", "classId"})
+})
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,13 +25,16 @@ public class Student {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @Column(nullable = false, length = 20)
-    private String rollNo;
+    @Column(name = "roll_number", nullable = false, length = 20)
+    private String rollNumber;
 
-    @Column(nullable = false, length = 50)
-    private String branch;
+    @Column(name = "name", nullable = false, length = 100)
+    private String name;
 
-    @Column(nullable = false)
-    private Integer year;
+    @Column(name = "email", nullable = false, length = 100)
+    private String email;
+
+    @ManyToOne
+    @JoinColumn(name = "class_id", nullable = false)
+    private com.college.portal.entity.Class classEntity;
 }
-

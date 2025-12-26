@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { authService } from '../services/authService'
 import './Welcome.css'
 
 const StudentWelcome = () => {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -61,20 +63,20 @@ const StudentWelcome = () => {
           </div>
 
           <div className="features-grid">
+            <div className="feature-card" onClick={() => navigate('/student/mark-attendance')}>
+              <div className="feature-icon">✅</div>
+              <h3>Mark Attendance</h3>
+              <p>Mark your attendance with face verification</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">📅</div>
+              <h3>My Attendance</h3>
+              <p>View your attendance records</p>
+            </div>
             <div className="feature-card">
               <div className="feature-icon">📖</div>
               <h3>My Courses</h3>
               <p>View your enrolled courses</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">📅</div>
-              <h3>Attendance</h3>
-              <p>Check your attendance records</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">📈</div>
-              <h3>Grades</h3>
-              <p>View your academic performance</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">📢</div>

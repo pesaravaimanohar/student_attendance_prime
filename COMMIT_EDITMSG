@@ -1,0 +1,70 @@
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Changes to be committed:
+#	modified:   frontend/src/pages/ClassManagement.jsx
+#	modified:   frontend/src/pages/CreateSession.jsx
+#	modified:   frontend/src/pages/StudentManagement.jsx
+#	modified:   frontend/src/pages/SubjectAssignment.jsx
+#	modified:   frontend/src/services/apiService.js
+#	modified:   src/main/java/com/college/portal/CollegePortalApplication.java
+#	modified:   src/main/java/com/college/portal/controller/AdminController.java
+#	deleted:    src/main/java/com/college/portal/controller/AttendanceController.java
+#	deleted:    src/main/java/com/college/portal/controller/ClassController.java
+#	deleted:    src/main/java/com/college/portal/controller/FaceController.java
+#	modified:   src/main/java/com/college/portal/controller/FacultyController.java
+#	deleted:    src/main/java/com/college/portal/controller/SessionController.java
+#	modified:   src/main/java/com/college/portal/controller/StudentController.java
+#	deleted:    src/main/java/com/college/portal/controller/StudentManagementController.java
+#	deleted:    src/main/java/com/college/portal/controller/SubjectController.java
+#	new file:   src/main/java/com/college/portal/dto/AssignClassRequest.java
+#	modified:   src/main/java/com/college/portal/dto/AssignSubjectRequest.java
+#	new file:   src/main/java/com/college/portal/dto/AttendanceSessionResponse.java
+#	modified:   src/main/java/com/college/portal/dto/CreateClassRequest.java
+#	new file:   src/main/java/com/college/portal/dto/CreateFacultyRequest.java
+#	modified:   src/main/java/com/college/portal/dto/CreateStudentRequest.java
+#	new file:   src/main/java/com/college/portal/dto/CreateSubjectRequest.java
+#	new file:   src/main/java/com/college/portal/dto/FacultyAttendanceRequest.java
+#	modified:   src/main/java/com/college/portal/dto/MarkAttendanceRequest.java
+#	new file:   src/main/java/com/college/portal/dto/StartAttendanceSessionRequest.java
+#	modified:   src/main/java/com/college/portal/entity/AttendanceRecord.java
+#	modified:   src/main/java/com/college/portal/entity/AttendanceSession.java
+#	modified:   src/main/java/com/college/portal/entity/Class.java
+#	modified:   src/main/java/com/college/portal/entity/Faculty.java
+#	new file:   src/main/java/com/college/portal/entity/FacultyAttendanceRecord.java
+#	new file:   src/main/java/com/college/portal/entity/FacultyClassMapping.java
+#	new file:   src/main/java/com/college/portal/entity/FacultyFaceData.java
+#	new file:   src/main/java/com/college/portal/entity/FacultySubjectMapping.java
+#	modified:   src/main/java/com/college/portal/entity/Student.java
+#	modified:   src/main/java/com/college/portal/entity/StudentFaceData.java
+#	modified:   src/main/java/com/college/portal/entity/Subject.java
+#	modified:   src/main/java/com/college/portal/repository/AttendanceRecordRepository.java
+#	modified:   src/main/java/com/college/portal/repository/AttendanceSessionRepository.java
+#	modified:   src/main/java/com/college/portal/repository/ClassRepository.java
+#	new file:   src/main/java/com/college/portal/repository/FacultyAttendanceRecordRepository.java
+#	new file:   src/main/java/com/college/portal/repository/FacultyClassMappingRepository.java
+#	new file:   src/main/java/com/college/portal/repository/FacultyFaceDataRepository.java
+#	modified:   src/main/java/com/college/portal/repository/FacultyRepository.java
+#	new file:   src/main/java/com/college/portal/repository/FacultySubjectMappingRepository.java
+#	modified:   src/main/java/com/college/portal/repository/StudentFaceDataRepository.java
+#	modified:   src/main/java/com/college/portal/repository/StudentRepository.java
+#	modified:   src/main/java/com/college/portal/repository/SubjectRepository.java
+#	modified:   src/main/java/com/college/portal/security/JwtUtil.java
+#	modified:   src/main/java/com/college/portal/security/SecurityConfig.java
+#	new file:   src/main/java/com/college/portal/service/AdminService.java
+#	deleted:    src/main/java/com/college/portal/service/AttendanceService.java
+#	deleted:    src/main/java/com/college/portal/service/ClassService.java
+#	deleted:    src/main/java/com/college/portal/service/FaceRegistrationService.java
+#	deleted:    src/main/java/com/college/portal/service/FaceVerificationService.java
+#	modified:   src/main/java/com/college/portal/service/FacultyService.java
+#	deleted:    src/main/java/com/college/portal/service/LocationValidationService.java
+#	deleted:    src/main/java/com/college/portal/service/SessionService.java
+#	deleted:    src/main/java/com/college/portal/service/StudentManagementService.java
+#	new file:   src/main/java/com/college/portal/service/StudentService.java
+#	deleted:    src/main/java/com/college/portal/service/SubjectService.java
+#	new file:   src/main/java/com/college/portal/util/LocationUtil.java
+#	new file:   src/main/java/com/college/portal/util/QRCodeUtil.java
+#	modified:   src/main/resources/application.properties
+#

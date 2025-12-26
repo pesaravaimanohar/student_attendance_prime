@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.Map;
 import java.util.function.Function;
 
 /**
@@ -93,6 +94,34 @@ public class JwtUtil {
     public Boolean validateToken(String token, String username) {
         final String tokenUsername = getUsernameFromToken(token);
         return (tokenUsername.equals(username) && !isTokenExpired(token));
+    }
+
+    /**
+     * Generate token with custom claims and expiration
+     */
+    public String generateTokenWithClaims(String subject, Map<String, Object> claims, long expirationMs) {
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + expirationMs);
+
+        var builder = Jwts.builder()
+                .subject(subject)
+                .issuedAt(now)
+                .expiration(expiryDate)
+                .signWith(getSigningKey());
+
+        for (Map.Entry<String, Object> entry : claims.entrySet()) {
+            builder.claim(entry.getKey(), entry.getValue());
+        }
+
+        return builder.compact();
+    }
+
+    /**
+     * Get claim from token
+     */
+    public <T> T getClaimFromToken(String token, String claimName, Class<T> clazz) {
+        final Claims claims = getAllClaimsFromToken(token);
+        return claims.get(claimName, clazz);
     }
 
     /**

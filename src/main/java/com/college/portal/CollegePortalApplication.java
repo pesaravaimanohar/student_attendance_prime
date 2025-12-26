@@ -1,14 +1,8 @@
 package com.college.portal;
 
-import com.college.portal.entity.Admin;
-import com.college.portal.entity.Faculty;
-import com.college.portal.entity.Student;
-import com.college.portal.entity.User;
+import com.college.portal.entity.*;
 import com.college.portal.entity.enums.Role;
-import com.college.portal.repository.AdminRepository;
-import com.college.portal.repository.FacultyRepository;
-import com.college.portal.repository.StudentRepository;
-import com.college.portal.repository.UserRepository;
+import com.college.portal.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -25,10 +19,7 @@ public class CollegePortalApplication {
     }
 
     /**
-     * Initialize sample users for testing
-     * Admin: admin/admin123
-     * Faculty: faculty/faculty123
-     * Student: student/student123
+     * Initialize sample data for testing
      */
     @Bean
     CommandLineRunner initDatabase(
@@ -36,6 +27,8 @@ public class CollegePortalApplication {
             AdminRepository adminRepository,
             FacultyRepository facultyRepository,
             StudentRepository studentRepository,
+            ClassRepository classRepository,
+            SubjectRepository subjectRepository,
             PasswordEncoder passwordEncoder) {
         return args -> {
             // Create Admin User
@@ -68,6 +61,8 @@ public class CollegePortalApplication {
                 Faculty faculty = new Faculty();
                 faculty.setUser(facultyUser);
                 faculty.setEmployeeId("EMP001");
+                faculty.setName("Dr. John Smith");
+                faculty.setEmail("faculty@college.edu");
                 faculty.setDepartment("Computer Science");
                 facultyRepository.save(faculty);
             }
@@ -83,14 +78,30 @@ public class CollegePortalApplication {
                 studentUser.setCreatedAt(LocalDateTime.now());
                 studentUser = userRepository.save(studentUser);
 
+                // Create sample class first
+                com.college.portal.entity.Class classEntity = new com.college.portal.entity.Class();
+                classEntity.setClassName("MCA-1");
+                classEntity.setAcademicYear("2024-2025");
+                classEntity.setBranch("MCA");
+                classEntity = classRepository.save(classEntity);
+
                 Student student = new Student();
                 student.setUser(studentUser);
-                student.setRollNo("STU001");
-                student.setBranch("Computer Science");
-                student.setYear(3);
+                student.setRollNumber("MCA001");
+                student.setName("Alice Johnson");
+                student.setEmail("student@college.edu");
+                student.setClassEntity(classEntity);
                 studentRepository.save(student);
+            }
+
+            // Create sample subject
+            if (!subjectRepository.existsByCode("CS101")) {
+                Subject subject = new Subject();
+                subject.setCode("CS101");
+                subject.setName("Data Structures");
+                subject.setDescription("Introduction to data structures and algorithms");
+                subjectRepository.save(subject);
             }
         };
     }
 }
-

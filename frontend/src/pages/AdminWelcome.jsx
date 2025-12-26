@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { authService } from '../services/authService'
 import './Welcome.css'
 
 const AdminWelcome = () => {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -61,10 +63,20 @@ const AdminWelcome = () => {
           </div>
 
           <div className="features-grid">
-            <div className="feature-card">
+            <div className="feature-card" onClick={() => navigate('/admin/students')}>
               <div className="feature-icon">👥</div>
-              <h3>User Management</h3>
-              <p>Manage all users, roles, and permissions</p>
+              <h3>Student Management</h3>
+              <p>Add and manage students</p>
+            </div>
+            <div className="feature-card" onClick={() => navigate('/admin/subjects')}>
+              <div className="feature-icon">📚</div>
+              <h3>Subject Management</h3>
+              <p>Create and manage subjects</p>
+            </div>
+            <div className="feature-card" onClick={() => navigate('/admin/classes')}>
+              <div className="feature-icon">🏫</div>
+              <h3>Class Management</h3>
+              <p>Create classes and assign to faculty/students</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">📊</div>
@@ -75,11 +87,6 @@ const AdminWelcome = () => {
               <div className="feature-icon">⚙️</div>
               <h3>Settings</h3>
               <p>Configure system-wide settings</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🔒</div>
-              <h3>Security</h3>
-              <p>Monitor and manage security policies</p>
             </div>
           </div>
         </div>

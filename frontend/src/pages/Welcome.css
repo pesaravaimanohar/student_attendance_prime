@@ -166,6 +166,7 @@
   text-align: center;
   transition: all 0.3s;
   cursor: pointer;
+  user-select: none;
 }
 
 .feature-card:hover {

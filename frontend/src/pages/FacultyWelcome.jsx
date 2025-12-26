@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { authService } from '../services/authService'
 import './Welcome.css'
 
 const FacultyWelcome = () => {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
 
@@ -61,25 +63,25 @@ const FacultyWelcome = () => {
           </div>
 
           <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon">📚</div>
-              <h3>My Courses</h3>
-              <p>Manage your assigned courses</p>
+            <div className="feature-card" onClick={() => navigate('/faculty/create-session')}>
+              <div className="feature-icon">➕</div>
+              <h3>Create Session</h3>
+              <p>Create a new attendance session</p>
             </div>
-            <div className="feature-card">
+            <div className="feature-card" onClick={() => navigate('/faculty/students')}>
+              <div className="feature-icon">👥</div>
+              <h3>Manage Students</h3>
+              <p>Add and manage students</p>
+            </div>
+            <div className="feature-card" onClick={() => navigate('/faculty/face-register')}>
               <div className="feature-icon">📝</div>
-              <h3>Attendance</h3>
-              <p>Mark and view student attendance</p>
+              <h3>Face Registration</h3>
+              <p>Register student faces for attendance</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon">📊</div>
-              <h3>Grades</h3>
-              <p>Record and manage student grades</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">💬</div>
-              <h3>Announcements</h3>
-              <p>Post announcements to students</p>
+              <h3>View Attendance</h3>
+              <p>View attendance records</p>
             </div>
           </div>
         </div>
